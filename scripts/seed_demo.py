@@ -84,7 +84,9 @@ def synthetic_events(now=None):
         ),
         event(
             "demo-rn-002-agendamento", "agendamento", "DEMO-RN-002", "DEMO-RN-002",
-            now + timedelta(days=1),
+            # occurred_at é quando o evento aconteceu (agora); a consulta é que
+            # está marcada para amanhã, em data_hora
+            now,
             {"data_hora": (now + timedelta(days=1)).isoformat(), "tipo_atendimento": "PUERICULTURA",
              "status": "AGENDADO", "observacao": "Evento sintético."},
             unit="UBS-DEMO-02",
