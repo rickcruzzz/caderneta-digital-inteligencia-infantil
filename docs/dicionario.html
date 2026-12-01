@@ -31,7 +31,6 @@ a{color:var(--ac)}
   <div class="sub">33 tabelas · A3 Banco de Dados (UNIFACS) · dados fictícios</div>
   <div class="tools">
     <input id="busca" type="search" placeholder="Filtrar por tabela, coluna, tipo ou regra…">
-    <select id="salto"><option value="">Ir para a tabela…</option></select>
   </div>
 </header>
 <main id="conteudo"><h1 id="4-dicionario-de-dados">4. Dicionário de dados</h1>
@@ -2995,9 +2994,6 @@ CONSTRAINT ck_vacapl_dose CHECK (dose IN ('DU','D1','D2','D3','REF'))
 const main=document.getElementById('conteudo');
 const blocos=[];
 main.querySelectorAll('h2').forEach(h=>{ if(h.nextElementSibling){ const b=document.createElement('div'); b.className='tabela-bloco'; h.before(b); let n=h.nextElementSibling; b.append(h); while(n && n.tagName!=='H2'){ const x=n.nextElementSibling; b.append(n); n=x; } h.id='t-'+h.textContent.replace(/[^a-zA-Z0-9]+/g,'-'); blocos.push(b); } });
-const sel=document.getElementById('salto');
-blocos.forEach(b=>{ const n=b.querySelector('h2').textContent.trim(); const o=document.createElement('option'); o.value=b.querySelector('h2').id; o.textContent=n; sel.append(o); });
-sel.onchange=e=>{ const t=document.getElementById(e.target.value); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); };
 document.getElementById('busca').oninput=e=>{ const q=e.target.value.trim().toLowerCase();
  blocos.forEach(b=>{ b.classList.toggle('oculto', q && !b.textContent.toLowerCase().includes(q)); }); };
 </script>
