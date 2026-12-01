@@ -1,0 +1,3004 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dicionário de dados · Caderneta Digital da Criança</title>
+<style>
+:root{--bg:#0b1f2a;--card:#102b38;--tx:#e8f3f6;--mut:#9fb8c2;--ac:#4fd1c5;--bd:#1d4657}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{position:sticky;top:0;z-index:5;background:rgba(11,31,42,.96);border-bottom:1px solid var(--bd);padding:14px 20px;backdrop-filter:blur(6px)}
+h1{margin:0 0 6px;font-size:20px}
+.sub{color:var(--mut);font-size:13px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+input,select{background:#0e2632;border:1px solid var(--bd);color:var(--tx);padding:9px 12px;border-radius:8px;font-size:14px;min-width:240px}
+main{max-width:1100px;margin:0 auto;padding:22px 20px 80px}
+h2{margin-top:38px;font-size:18px;color:var(--ac);border-bottom:1px solid var(--bd);padding-bottom:6px;scroll-margin-top:120px}
+h2 code{background:#0e2632;padding:2px 6px;border-radius:5px;font-size:16px}
+p,li{color:#d7e6ec}
+table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#12323f;color:#cfe9ef;font-weight:600}
+tbody tr:nth-child(even){background:#0d2430}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#a8e6df}
+blockquote{border-left:3px solid var(--ac);margin:14px 0;padding:6px 14px;color:var(--mut);background:#0d2430}
+.tabela-bloco{border:1px solid var(--bd);border-radius:12px;padding:4px 16px 10px;margin:18px 0;background:var(--card)}
+.oculto{display:none}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:30px 20px}
+a{color:var(--ac)}
+</style></head>
+<body>
+<header>
+  <h1>Dicionário de dados — Caderneta Digital da Criança</h1>
+  <div class="sub">33 tabelas · A3 Banco de Dados (UNIFACS) · dados fictícios</div>
+  <div class="tools">
+    <input id="busca" type="search" placeholder="Filtrar por tabela, coluna, tipo ou regra…">
+    <select id="salto"><option value="">Ir para a tabela…</option></select>
+  </div>
+</header>
+<main id="conteudo"><h1 id="4-dicionario-de-dados">4. Dicionário de dados</h1>
+<blockquote>
+<p>Gerado automaticamente a partir de <code>database/01_ddl</code> por <code>database/ferramentas/gerar_dicionario.py</code>.
+Legenda: <strong>PK</strong> chave primária · <strong>FK</strong> chave estrangeira · <strong>UQ</strong> único · <strong>CK</strong> regra CHECK · <strong>DF</strong> valor padrão.</p>
+</blockquote>
+<h2 id="dominioespecialidade"><code>dominio.especialidade</code></h2>
+<p>Especialidades em que os profissionais atendem (Pediatria, Neonatologia...).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>especialidade_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(80)</td>
+<td>não</td>
+<td>UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>descricao</code></td>
+<td>NVARCHAR(255)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_especialidade PRIMARY KEY (especialidade_id)
+CONSTRAINT uq_especialidade_nome UNIQUE (nome)
+```
+</details>
+
+<h2 id="dominiocategoria_profissional"><code>dominio.categoria_profissional</code></h2>
+<p>Categoria do profissional e o conselho que a regula (CRM, COREN, CRFa).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>categoria_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(60)</td>
+<td>não</td>
+<td>UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>conselho</code></td>
+<td>VARCHAR(6)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>pode_assinar_clinico</code></td>
+<td>BIT</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT 1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_categoria_profissional PRIMARY KEY (categoria_id)
+CONSTRAINT uq_categoria_nome UNIQUE (nome)
+CONSTRAINT ck_categoria_conselho CHECK (conselho IN ('CRM','COREN','CRFa','NENHUM'))
+```
+</details>
+
+<h2 id="dominioagravo"><code>dominio.agravo</code></h2>
+<p>Agravos pesquisados nas sorologias do pré-natal, com código CID-10.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agravo_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cid10</code></td>
+<td>VARCHAR(6)</td>
+<td>não</td>
+<td>CK, UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(100)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_agravo PRIMARY KEY (agravo_id)
+CONSTRAINT uq_agravo_cid10 UNIQUE (cid10)
+CONSTRAINT ck_agravo_cid10 CHECK (cid10 LIKE '[A-Z][0-9][0-9]%')
+```
+</details>
+
+<h2 id="dominiovacina"><code>dominio.vacina</code></h2>
+<p>Vacinas da gestante e do recém-nascido.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vacina_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sigla</code></td>
+<td>VARCHAR(15)</td>
+<td>não</td>
+<td>UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(100)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>publico_alvo</code></td>
+<td>VARCHAR(8)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_vacina PRIMARY KEY (vacina_id)
+CONSTRAINT uq_vacina_sigla UNIQUE (sigla)
+CONSTRAINT ck_vacina_publico CHECK (publico_alvo IN ('GESTANTE','CRIANCA','AMBOS'))
+```
+</details>
+
+<h2 id="dominiotipo_triagem"><code>dominio.tipo_triagem</code></h2>
+<p>Os quatro testes da triagem neonatal e seus prazos.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tipo_triagem_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>codigo</code></td>
+<td>VARCHAR(20)</td>
+<td>não</td>
+<td>UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(80)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome_popular</code></td>
+<td>NVARCHAR(40)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>orientacao_prazo</code></td>
+<td>NVARCHAR(200)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>prazo_max_dias</code></td>
+<td>SMALLINT</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td>após isso a triagem é considerada atrasada</td>
+</tr>
+<tr>
+<td><code>avalia_lateralidade</code></td>
+<td>BIT</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td>1 = resultado por lado (olho/ouvido D e E)</td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_tipo_triagem PRIMARY KEY (tipo_triagem_id)
+CONSTRAINT uq_tipo_triagem_codigo UNIQUE (codigo)
+CONSTRAINT ck_tipo_triagem_prazo CHECK (prazo_max_dias BETWEEN 1 AND 60)
+```
+</details>
+
+<h2 id="dominiosinal_alerta"><code>dominio.sinal_alerta</code></h2>
+<p>Sinais de alerta avaliados na consulta da 1ª semana.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sinal_alerta_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(80)</td>
+<td>não</td>
+<td>UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>criterio</code></td>
+<td>NVARCHAR(120)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ordem_exibicao</code></td>
+<td>TINYINT</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_sinal_alerta PRIMARY KEY (sinal_alerta_id)
+CONSTRAINT uq_sinal_alerta_nome UNIQUE (nome)
+```
+</details>
+
+<h2 id="dominiosetor_internacao"><code>dominio.setor_internacao</code></h2>
+<p>Setores de internação neonatal (UTIN, UCINCo, UCINCa, Alojamento Conjunto).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setor_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sigla</code></td>
+<td>VARCHAR(10)</td>
+<td>não</td>
+<td>UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(100)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_setor_internacao PRIMARY KEY (setor_id)
+CONSTRAINT uq_setor_internacao_sigla UNIQUE (sigla)
+```
+</details>
+
+<h2 id="dominioreferencia_peso_ig"><code>dominio.referencia_peso_ig</code></h2>
+<p>Percentis 10 e 90 de peso por idade gestacional e sexo (classificação AIG/PIG/GIG).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ig_semanas</code></td>
+<td>TINYINT</td>
+<td>não</td>
+<td>CK, PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sexo</code></td>
+<td>CHAR(1)</td>
+<td>não</td>
+<td>CK, PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>p10_g</code></td>
+<td>SMALLINT</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>p90_g</code></td>
+<td>SMALLINT</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_referencia_peso_ig PRIMARY KEY (ig_semanas, sexo)
+CONSTRAINT ck_ref_sexo CHECK (sexo IN ('M','F'))
+CONSTRAINT ck_ref_faixa CHECK (p10_g < p90_g)
+CONSTRAINT ck_ref_semanas CHECK (ig_semanas BETWEEN 22 AND 44)
+```
+</details>
+
+<h2 id="cadastrounidade_saude"><code>cadastro.unidade_saude</code></h2>
+<p>Unidades da rede: UBS/USF, maternidades, centro de parto e hospital.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unidade_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cnes</code></td>
+<td>CHAR(7)</td>
+<td>não</td>
+<td>CK, UQ</td>
+<td></td>
+<td>Cadastro Nacional de Estabelecimentos de Saúde</td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(120)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tipo</code></td>
+<td>VARCHAR(20)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>logradouro</code></td>
+<td>NVARCHAR(120)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>numero</code></td>
+<td>NVARCHAR(10)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>bairro</code></td>
+<td>NVARCHAR(60)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>municipio</code></td>
+<td>NVARCHAR(60)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>uf</code></td>
+<td>CHAR(2)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>telefone</code></td>
+<td>VARCHAR(11)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ativo</code></td>
+<td>BIT</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT 1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_unidade_saude PRIMARY KEY (unidade_id)
+CONSTRAINT uq_unidade_cnes UNIQUE (cnes)
+CONSTRAINT ck_unidade_cnes CHECK (cnes NOT LIKE '%[^0-9]%')
+CONSTRAINT ck_unidade_tipo CHECK (tipo IN ('UBS','USF','MATERNIDADE','CENTRO_PARTO_NORMAL','HOSPITAL'))
+CONSTRAINT ck_unidade_uf CHECK (uf LIKE '[A-Z][A-Z]')
+```
+</details>
+
+<h2 id="cadastroprofissional"><code>cadastro.profissional</code></h2>
+<p>Profissionais de saúde e administrativos (edital: entidade Médico, generalizada).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>profissional_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(150)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cpf</code></td>
+<td>CHAR(11)</td>
+<td>não</td>
+<td>CK, UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>categoria_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → dominio.categoria_profissional (categoria_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>registro_conselho</code></td>
+<td>VARCHAR(15)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td>nº CRM / COREN / CRFa</td>
+</tr>
+<tr>
+<td><code>uf_conselho</code></td>
+<td>CHAR(2)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unidade_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.unidade_saude (unidade_id)</td>
+<td></td>
+<td>lotação principal</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>VARCHAR(120)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ativo</code></td>
+<td>BIT</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT 1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>criado_em</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SYSDATETIME()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_profissional PRIMARY KEY (profissional_id)
+CONSTRAINT uq_profissional_cpf UNIQUE (cpf)
+CONSTRAINT fk_profissional_categoria FOREIGN KEY (categoria_id) REFERENCES dominio.categoria_profissional (categoria_id)
+CONSTRAINT fk_profissional_unidade FOREIGN KEY (unidade_id) REFERENCES cadastro.unidade_saude (unidade_id)
+CONSTRAINT ck_profissional_cpf CHECK (cpf NOT LIKE '%[^0-9]%')
+CONSTRAINT ck_profissional_conselho CHECK ((registro_conselho IS NULL AND uf_conselho IS NULL)
+CONSTRAINT ck_profissional_email CHECK (email IS NULL OR email LIKE '%_@_%._%')
+```
+</details>
+
+<h2 id="cadastroprofissional_especialidade"><code>cadastro.profissional_especialidade</code></h2>
+<p>Associativa N:N entre profissional e especialidade.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>profissional_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.profissional (profissional_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>especialidade_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → dominio.especialidade (especialidade_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_titulo</code></td>
+<td>DATE</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_profissional_especialidade PRIMARY KEY (profissional_id, especialidade_id)
+CONSTRAINT fk_profesp_profissional FOREIGN KEY (profissional_id) REFERENCES cadastro.profissional (profissional_id) ON DELETE CASCADE
+CONSTRAINT fk_profesp_especialidade FOREIGN KEY (especialidade_id) REFERENCES dominio.especialidade (especialidade_id)
+```
+</details>
+
+<h2 id="cadastrogestante"><code>cadastro.gestante</code></h2>
+<p>Mãe / gestante. Endereço (atributo composto) decomposto em colunas.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gestante_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(150)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cpf</code></td>
+<td>CHAR(11)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cns</code></td>
+<td>CHAR(15)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td>Cartão Nacional de Saúde</td>
+</tr>
+<tr>
+<td><code>data_nascimento</code></td>
+<td>DATE</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tipo_sanguineo</code></td>
+<td>VARCHAR(2)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>fator_rh</code></td>
+<td>CHAR(1)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>logradouro</code></td>
+<td>NVARCHAR(120)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>numero</code></td>
+<td>NVARCHAR(10)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>complemento</code></td>
+<td>NVARCHAR(60)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>bairro</code></td>
+<td>NVARCHAR(60)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>municipio</code></td>
+<td>NVARCHAR(60)</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT N'Salvador'</td>
+<td></td>
+</tr>
+<tr>
+<td><code>uf</code></td>
+<td>CHAR(2)</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT 'BA'</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cep</code></td>
+<td>CHAR(8)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unidade_referencia_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td>FK → cadastro.unidade_saude (unidade_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome_social</code></td>
+<td>NVARCHAR(150)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td>adicionada por ALTER TABLE (11_alter_table_exemplos.sql)</td>
+</tr>
+<tr>
+<td><code>criado_em</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SYSDATETIME()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_gestante PRIMARY KEY (gestante_id)
+CONSTRAINT fk_gestante_unidade FOREIGN KEY (unidade_referencia_id) REFERENCES cadastro.unidade_saude (unidade_id)
+CONSTRAINT ck_gestante_documento CHECK (cpf IS NOT NULL OR cns IS NOT NULL)
+CONSTRAINT ck_gestante_cpf CHECK (cpf IS NULL OR cpf NOT LIKE '%[^0-9]%')
+CONSTRAINT ck_gestante_cns CHECK (cns IS NULL OR cns NOT LIKE '%[^0-9]%')
+CONSTRAINT ck_gestante_tipo_sang CHECK (tipo_sanguineo IS NULL OR tipo_sanguineo IN ('A','B','AB','O'))
+CONSTRAINT ck_gestante_rh CHECK (fator_rh IS NULL OR fator_rh IN ('+','-'))
+CONSTRAINT ck_gestante_cep CHECK (cep IS NULL OR cep NOT LIKE '%[^0-9]%')
+CONSTRAINT ck_gestante_nascimento CHECK (data_nascimento > '1950-01-01')
+```
+</details>
+
+<h2 id="cadastrogestante_telefone"><code>cadastro.gestante_telefone</code></h2>
+<p>Telefones da gestante (atributo multivalorado normalizado).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>telefone_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>gestante_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.gestante (gestante_id), UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ddd</code></td>
+<td>CHAR(2)</td>
+<td>não</td>
+<td>CK, UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>numero</code></td>
+<td>VARCHAR(9)</td>
+<td>não</td>
+<td>CK, UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tipo</code></td>
+<td>VARCHAR(8)</td>
+<td>não</td>
+<td>CK</td>
+<td>DEFAULT 'CELULAR'</td>
+<td></td>
+</tr>
+<tr>
+<td><code>whatsapp</code></td>
+<td>BIT</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT 0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_gestante_telefone PRIMARY KEY (telefone_id)
+CONSTRAINT fk_telefone_gestante FOREIGN KEY (gestante_id) REFERENCES cadastro.gestante (gestante_id) ON DELETE CASCADE
+CONSTRAINT uq_telefone_gestante UNIQUE (gestante_id, ddd, numero)
+CONSTRAINT ck_telefone_tipo CHECK (tipo IN ('CELULAR','FIXO','RECADO'))
+CONSTRAINT ck_telefone_numero CHECK (numero NOT LIKE '%[^0-9]%' AND LEN(numero) BETWEEN 8 AND 9)
+CONSTRAINT ck_telefone_ddd CHECK (ddd LIKE '[1-9][0-9]')
+```
+</details>
+
+<h2 id="clinicogestacao"><code>clinico.gestacao</code></h2>
+<p>Cada gravidez da gestante; eixo que liga mãe, parto e filhos.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gestacao_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>gestante_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.gestante (gestante_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_registro</code></td>
+<td>DATE</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT CAST(SYSDATETIME() AS DATE)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>dum</code></td>
+<td>DATE</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td>data da última menstruação</td>
+</tr>
+<tr>
+<td><code>planejada</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td>NULL = não informado</td>
+</tr>
+<tr>
+<td><code>fez_prenatal</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>numero_consultas</code></td>
+<td>TINYINT</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>trimestre_inicio</code></td>
+<td>TINYINT</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tipo_gravidez</code></td>
+<td>VARCHAR(8)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>gravidez_risco</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>risco_descricao</code></td>
+<td>NVARCHAR(200)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>coombs_indireto</code></td>
+<td>VARCHAR(13)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td>exame da MÃE (CI do formulário)</td>
+</tr>
+<tr>
+<td><code>observacao</code></td>
+<td>NVARCHAR(500)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_gestacao PRIMARY KEY (gestacao_id)
+CONSTRAINT fk_gestacao_gestante FOREIGN KEY (gestante_id) REFERENCES cadastro.gestante (gestante_id)
+CONSTRAINT ck_gestacao_consultas CHECK (numero_consultas IS NULL OR numero_consultas BETWEEN 0 AND 40)
+CONSTRAINT ck_gestacao_trimestre CHECK (trimestre_inicio IS NULL OR trimestre_inicio BETWEEN 1 AND 3)
+CONSTRAINT ck_gestacao_tipo CHECK (tipo_gravidez IS NULL OR tipo_gravidez IN ('UNICA','MULTIPLA'))
+CONSTRAINT ck_gestacao_coombs CHECK (coombs_indireto IS NULL OR coombs_indireto IN ('POSITIVO','NEGATIVO','NAO_REALIZADO'))
+CONSTRAINT ck_gestacao_prenatal CHECK (fez_prenatal IS NULL OR fez_prenatal = 1
+CONSTRAINT ck_gestacao_risco CHECK (ISNULL(gravidez_risco, 0) = 0 OR risco_descricao IS NOT NULL)
+```
+</details>
+
+<h2 id="clinicosorologia_prenatal"><code>clinico.sorologia_prenatal</code></h2>
+<p>Uma linha por célula da grade agravo × trimestre do formulário.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gestacao_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → clinico.gestacao (gestacao_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>agravo_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → dominio.agravo (agravo_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>trimestre</code></td>
+<td>TINYINT</td>
+<td>não</td>
+<td>CK, PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>resultado</code></td>
+<td>VARCHAR(3)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td>NR = não realizado, N = normal, ALT = alterado</td>
+</tr>
+<tr>
+<td><code>data_exame</code></td>
+<td>DATE</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_sorologia_prenatal PRIMARY KEY (gestacao_id, agravo_id, trimestre)
+CONSTRAINT fk_sorologia_gestacao FOREIGN KEY (gestacao_id) REFERENCES clinico.gestacao (gestacao_id) ON DELETE CASCADE
+CONSTRAINT fk_sorologia_agravo FOREIGN KEY (agravo_id) REFERENCES dominio.agravo (agravo_id)
+CONSTRAINT ck_sorologia_trimestre CHECK (trimestre BETWEEN 1 AND 3)
+CONSTRAINT ck_sorologia_resultado CHECK (resultado IN ('NR','N','ALT'))
+CONSTRAINT ck_sorologia_data CHECK (resultado <> 'NR' OR data_exame IS NULL)
+```
+</details>
+
+<h2 id="clinicovacina_prenatal"><code>clinico.vacina_prenatal</code></h2>
+<p>Vacinas recebidas pela gestante no pré-natal.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gestacao_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → clinico.gestacao (gestacao_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vacina_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → dominio.vacina (vacina_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>recebeu</code></td>
+<td>BIT</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_vacina_prenatal PRIMARY KEY (gestacao_id, vacina_id)
+CONSTRAINT fk_vacina_prenatal_gestacao FOREIGN KEY (gestacao_id) REFERENCES clinico.gestacao (gestacao_id) ON DELETE CASCADE
+CONSTRAINT fk_vacina_prenatal_vacina FOREIGN KEY (vacina_id) REFERENCES dominio.vacina (vacina_id)
+```
+</details>
+
+<h2 id="clinicoparto"><code>clinico.parto</code></h2>
+<p>Parto da gestação (1:1). Local e tipo de parto.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parto_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>gestacao_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → clinico.gestacao (gestacao_id), UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_parto</code></td>
+<td>DATE</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>local_tipo</code></td>
+<td>VARCHAR(20)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unidade_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td>FK → cadastro.unidade_saude (unidade_id)</td>
+<td></td>
+<td>maternidade / centro de parto da rede</td>
+</tr>
+<tr>
+<td><code>local_descricao</code></td>
+<td>NVARCHAR(150)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td>quando é "Outro" ou fora da rede</td>
+</tr>
+<tr>
+<td><code>tipo_parto</code></td>
+<td>VARCHAR(8)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>motivo_cesarea</code></td>
+<td>NVARCHAR(200)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>teve_acompanhante</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>acompanhante_descricao</code></td>
+<td>NVARCHAR(100)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_parto PRIMARY KEY (parto_id)
+CONSTRAINT uq_parto_gestacao UNIQUE (gestacao_id)
+CONSTRAINT fk_parto_gestacao FOREIGN KEY (gestacao_id) REFERENCES clinico.gestacao (gestacao_id)
+CONSTRAINT fk_parto_unidade FOREIGN KEY (unidade_id) REFERENCES cadastro.unidade_saude (unidade_id)
+CONSTRAINT ck_parto_local CHECK (local_tipo IN ('HOSPITAL','CENTRO_PARTO_NORMAL','DOMICILIO','OUTRO'))
+CONSTRAINT ck_parto_local_outro CHECK (local_tipo <> 'OUTRO' OR local_descricao IS NOT NULL)
+CONSTRAINT ck_parto_tipo CHECK (tipo_parto IN ('VAGINAL','CESAREA'))
+CONSTRAINT ck_parto_cesarea CHECK (tipo_parto <> 'CESAREA' OR motivo_cesarea IS NOT NULL)
+```
+</details>
+
+<h2 id="cadastrocrianca"><code>cadastro.crianca</code></h2>
+<p>Criança acompanhada pela caderneta (edital: entidade Paciente).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crianca_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>gestacao_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → clinico.gestacao (gestacao_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(150)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sexo</code></td>
+<td>CHAR(1)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_nascimento</code></td>
+<td>DATE</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cns</code></td>
+<td>CHAR(15)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tipo_sanguineo</code></td>
+<td>VARCHAR(2)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>fator_rh</code></td>
+<td>CHAR(1)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unidade_referencia_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.unidade_saude (unidade_id)</td>
+<td></td>
+<td>UBS/USF que acompanha a criança</td>
+</tr>
+<tr>
+<td><code>ativo</code></td>
+<td>BIT</td>
+<td>não</td>
+<td>CK</td>
+<td>DEFAULT 1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>inativado_em</code></td>
+<td>DATETIME</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>motivo_inativacao</code></td>
+<td>NVARCHAR(200)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>criado_em</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SYSDATETIME()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_crianca PRIMARY KEY (crianca_id)
+CONSTRAINT fk_crianca_gestacao FOREIGN KEY (gestacao_id) REFERENCES clinico.gestacao (gestacao_id)
+CONSTRAINT fk_crianca_unidade FOREIGN KEY (unidade_referencia_id) REFERENCES cadastro.unidade_saude (unidade_id)
+CONSTRAINT ck_crianca_sexo CHECK (sexo IN ('M','F','I')), -- I = indeterminado
+CONSTRAINT ck_crianca_nascimento CHECK (data_nascimento <= CAST(GETDATE() AS DATE))
+CONSTRAINT ck_crianca_cns CHECK (cns IS NULL OR cns NOT LIKE '%[^0-9]%')
+CONSTRAINT ck_crianca_tipo_sang CHECK (tipo_sanguineo IS NULL OR tipo_sanguineo IN ('A','B','AB','O'))
+CONSTRAINT ck_crianca_rh CHECK (fator_rh IS NULL OR fator_rh IN ('+','-'))
+CONSTRAINT ck_crianca_inativacao CHECK (ativo = 1 OR (inativado_em IS NOT NULL AND motivo_inativacao IS NOT NULL))
+```
+</details>
+
+<h2 id="clinicoprontuario"><code>clinico.prontuario</code></h2>
+<p>Prontuário da criança (1:1), aberto automaticamente por trigger.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prontuario_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>numero</code></td>
+<td>VARCHAR(12)</td>
+<td>não</td>
+<td>UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>crianca_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.crianca (crianca_id), UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unidade_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.unidade_saude (unidade_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_abertura</code></td>
+<td>DATE</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT CAST(SYSDATETIME() AS DATE)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT df_prontuario_numero DEFAULT ('CC-' + RIGHT('000000' + CAST(NEXT VALUE FOR clinico.seq_prontuario AS VARCHAR(10)), 6))
+CONSTRAINT pk_prontuario PRIMARY KEY (prontuario_id)
+CONSTRAINT uq_prontuario_numero UNIQUE (numero)
+CONSTRAINT uq_prontuario_crianca UNIQUE (crianca_id), -- 1 criança = 1 prontuário (1:1)
+CONSTRAINT fk_prontuario_crianca FOREIGN KEY (crianca_id) REFERENCES cadastro.crianca (crianca_id) ON DELETE CASCADE
+CONSTRAINT fk_prontuario_unidade FOREIGN KEY (unidade_id) REFERENCES cadastro.unidade_saude (unidade_id)
+```
+</details>
+
+<h2 id="cliniconascimento"><code>clinico.nascimento</code></h2>
+<p>Dados do nascimento de cada bebê (Apgar, IG, medidas, profilaxias).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nascimento_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>crianca_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.crianca (crianca_id), UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hora_nascimento</code></td>
+<td>TIME(0)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>contato_pele_a_pele</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mamou_primeira_hora</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>apgar_1min</code></td>
+<td>TINYINT</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>apgar_5min</code></td>
+<td>TINYINT</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>clampeamento_oportuno</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ig_semanas</code></td>
+<td>TINYINT</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ig_dias</code></td>
+<td>TINYINT</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ig_metodo</code></td>
+<td>VARCHAR(10)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ig_metodo_descricao</code></td>
+<td>NVARCHAR(100)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>peso_g</code></td>
+<td>SMALLINT</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>comprimento_cm</code></td>
+<td>DECIMAL(4,1)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>perimetro_cefalico_cm</code></td>
+<td>DECIMAL(4,1)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reanimacao</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>assistido_por_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td>FK → cadastro.profissional (profissional_id)</td>
+<td></td>
+<td>profissional que assistiu o RN no parto</td>
+</tr>
+<tr>
+<td><code>coombs_direto</code></td>
+<td>VARCHAR(13)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>profilaxia_oftalmica</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vitamina_k</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>registrado_por_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td>FK → cadastro.profissional (profissional_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>registrado_em</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SYSDATETIME()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_nascimento PRIMARY KEY (nascimento_id)
+CONSTRAINT uq_nascimento_crianca UNIQUE (crianca_id)
+CONSTRAINT fk_nascimento_crianca FOREIGN KEY (crianca_id) REFERENCES cadastro.crianca (crianca_id) ON DELETE CASCADE
+CONSTRAINT fk_nascimento_assistido FOREIGN KEY (assistido_por_id) REFERENCES cadastro.profissional (profissional_id)
+CONSTRAINT fk_nascimento_registrado FOREIGN KEY (registrado_por_id) REFERENCES cadastro.profissional (profissional_id)
+CONSTRAINT ck_nascimento_apgar1 CHECK (apgar_1min IS NULL OR apgar_1min BETWEEN 0 AND 10)
+CONSTRAINT ck_nascimento_apgar5 CHECK (apgar_5min IS NULL OR apgar_5min BETWEEN 0 AND 10)
+CONSTRAINT ck_nascimento_ig_semanas CHECK (ig_semanas IS NULL OR ig_semanas BETWEEN 22 AND 44)
+CONSTRAINT ck_nascimento_ig_dias CHECK (ig_dias IS NULL OR ig_dias BETWEEN 0 AND 6)
+CONSTRAINT ck_nascimento_ig_metodo CHECK (ig_metodo IS NULL OR ig_metodo IN ('DUM','USG','EXAME_RN','OUTRO'))
+CONSTRAINT ck_nascimento_metodo_outro CHECK (ISNULL(ig_metodo,'') <> 'OUTRO' OR ig_metodo_descricao IS NOT NULL)
+CONSTRAINT ck_nascimento_peso CHECK (peso_g IS NULL OR peso_g BETWEEN 300 AND 7000)
+CONSTRAINT ck_nascimento_comprimento CHECK (comprimento_cm IS NULL OR comprimento_cm BETWEEN 25 AND 65)
+CONSTRAINT ck_nascimento_pc CHECK (perimetro_cefalico_cm IS NULL OR perimetro_cefalico_cm BETWEEN 20 AND 45)
+CONSTRAINT ck_nascimento_coombs CHECK (coombs_direto IS NULL OR coombs_direto IN ('POSITIVO','NEGATIVO','NAO_REALIZADO'))
+```
+</details>
+
+<h2 id="clinicointernacao_neonatal"><code>clinico.internacao_neonatal</code></h2>
+<p>Internação neonatal, quando houve.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>internacao_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>crianca_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.crianca (crianca_id), UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>motivo</code></td>
+<td>NVARCHAR(300)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_inicio</code></td>
+<td>DATE</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_internacao_neonatal PRIMARY KEY (internacao_id)
+CONSTRAINT uq_internacao_crianca UNIQUE (crianca_id)
+CONSTRAINT fk_internacao_crianca FOREIGN KEY (crianca_id) REFERENCES cadastro.crianca (crianca_id) ON DELETE CASCADE
+```
+</details>
+
+<h2 id="clinicointernacao_setor"><code>clinico.internacao_setor</code></h2>
+<p>Setores e dias de internação (multivalorado).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>internacao_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → clinico.internacao_neonatal (internacao_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>setor_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → dominio.setor_internacao (setor_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dias</code></td>
+<td>SMALLINT</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_internacao_setor PRIMARY KEY (internacao_id, setor_id)
+CONSTRAINT fk_intsetor_internacao FOREIGN KEY (internacao_id) REFERENCES clinico.internacao_neonatal (internacao_id) ON DELETE CASCADE
+CONSTRAINT fk_intsetor_setor FOREIGN KEY (setor_id) REFERENCES dominio.setor_internacao (setor_id)
+CONSTRAINT ck_intsetor_dias CHECK (dias BETWEEN 1 AND 365)
+```
+</details>
+
+<h2 id="clinicoalta_maternidade"><code>clinico.alta_maternidade</code></h2>
+<p>Alta da maternidade: data, medidas, alimentação e resumo.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alta_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>crianca_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.crianca (crianca_id), UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_alta</code></td>
+<td>DATE</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>peso_alta_g</code></td>
+<td>SMALLINT</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>comprimento_alta_cm</code></td>
+<td>DECIMAL(4,1)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>aleitamento</code></td>
+<td>VARCHAR(5)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td>LME</td>
+</tr>
+<tr>
+<td><code>resumo_alta</code></td>
+<td>NVARCHAR(1000)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td>problemas, diagnósticos, tratamentos, recomendações</td>
+</tr>
+<tr>
+<td><code>registrado_por_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td>FK → cadastro.profissional (profissional_id)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_alta_maternidade PRIMARY KEY (alta_id)
+CONSTRAINT uq_alta_crianca UNIQUE (crianca_id)
+CONSTRAINT fk_alta_crianca FOREIGN KEY (crianca_id) REFERENCES cadastro.crianca (crianca_id) ON DELETE CASCADE
+CONSTRAINT fk_alta_registrado FOREIGN KEY (registrado_por_id) REFERENCES cadastro.profissional (profissional_id)
+CONSTRAINT ck_alta_peso CHECK (peso_alta_g IS NULL OR peso_alta_g BETWEEN 300 AND 7000)
+CONSTRAINT ck_alta_comprimento CHECK (comprimento_alta_cm IS NULL OR comprimento_alta_cm BETWEEN 25 AND 65)
+CONSTRAINT ck_alta_aleitamento CHECK (aleitamento IS NULL OR aleitamento IN ('LME','LM_LA','LA'))
+```
+</details>
+
+<h2 id="clinicotriagem_neonatal"><code>clinico.triagem_neonatal</code></h2>
+<p>Um registro por criança e tipo de triagem.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>triagem_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>crianca_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.crianca (crianca_id), UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tipo_triagem_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → dominio.tipo_triagem (tipo_triagem_id), UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>realizada</code></td>
+<td>BIT</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_realizacao</code></td>
+<td>DATE</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metodo</code></td>
+<td>VARCHAR(5)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td>orelhinha: EOA ou PEATE</td>
+</tr>
+<tr>
+<td><code>data_reteste</code></td>
+<td>DATE</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td>pezinho</td>
+</tr>
+<tr>
+<td><code>conduta</code></td>
+<td>NVARCHAR(300)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td>observação / encaminhamento</td>
+</tr>
+<tr>
+<td><code>profissional_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td>FK → cadastro.profissional (profissional_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>registrado_em</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SYSDATETIME()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_triagem_neonatal PRIMARY KEY (triagem_id)
+CONSTRAINT uq_triagem_crianca_tipo UNIQUE (crianca_id, tipo_triagem_id)
+CONSTRAINT fk_triagem_crianca FOREIGN KEY (crianca_id) REFERENCES cadastro.crianca (crianca_id) ON DELETE CASCADE
+CONSTRAINT fk_triagem_tipo FOREIGN KEY (tipo_triagem_id) REFERENCES dominio.tipo_triagem (tipo_triagem_id)
+CONSTRAINT fk_triagem_profissional FOREIGN KEY (profissional_id) REFERENCES cadastro.profissional (profissional_id)
+CONSTRAINT ck_triagem_data CHECK ((realizada = 1 AND data_realizacao IS NOT NULL)
+CONSTRAINT ck_triagem_metodo CHECK (metodo IS NULL OR metodo IN ('EOA','PEATE'))
+CONSTRAINT ck_triagem_reteste CHECK (data_reteste IS NULL OR data_reteste >= data_realizacao)
+```
+</details>
+
+<h2 id="clinicotriagem_resultado_lado"><code>clinico.triagem_resultado_lado</code></h2>
+<p>Resultado por lado (olho/ouvido direito e esquerdo).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>triagem_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → clinico.triagem_neonatal (triagem_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lado</code></td>
+<td>CHAR(1)</td>
+<td>não</td>
+<td>CK, PK</td>
+<td></td>
+<td>D = direito, E = esquerdo</td>
+</tr>
+<tr>
+<td><code>resultado</code></td>
+<td>VARCHAR(8)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_triagem_resultado_lado PRIMARY KEY (triagem_id, lado)
+CONSTRAINT fk_resultado_lado_triagem FOREIGN KEY (triagem_id) REFERENCES clinico.triagem_neonatal (triagem_id) ON DELETE CASCADE
+CONSTRAINT ck_resultado_lado CHECK (lado IN ('D','E'))
+CONSTRAINT ck_resultado_lado_valor CHECK (resultado IN ('NORMAL','ALTERADO'))
+```
+</details>
+
+<h2 id="clinicooximetria_afericao"><code>clinico.oximetria_afericao</code></h2>
+<p>Aferições de saturação do teste do coraçãozinho.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>triagem_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → clinico.triagem_neonatal (triagem_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>numero_afericao</code></td>
+<td>TINYINT</td>
+<td>não</td>
+<td>CK, PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>spo2_mao_direita</code></td>
+<td>TINYINT</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>spo2_pe</code></td>
+<td>TINYINT</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>aferido_em</code></td>
+<td>DATETIME</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_oximetria_afericao PRIMARY KEY (triagem_id, numero_afericao)
+CONSTRAINT fk_oximetria_triagem FOREIGN KEY (triagem_id) REFERENCES clinico.triagem_neonatal (triagem_id) ON DELETE CASCADE
+CONSTRAINT ck_oximetria_numero CHECK (numero_afericao IN (1,2))
+CONSTRAINT ck_oximetria_mao CHECK (spo2_mao_direita BETWEEN 50 AND 100)
+CONSTRAINT ck_oximetria_pe CHECK (spo2_pe BETWEEN 50 AND 100)
+```
+</details>
+
+<h2 id="segurancaperfil"><code>seguranca.perfil</code></h2>
+<p>Perfis de acesso do sistema.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>perfil_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>codigo</code></td>
+<td>VARCHAR(20)</td>
+<td>não</td>
+<td>CK, UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>NVARCHAR(60)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>descricao</code></td>
+<td>NVARCHAR(200)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_perfil PRIMARY KEY (perfil_id)
+CONSTRAINT uq_perfil_codigo UNIQUE (codigo)
+CONSTRAINT ck_perfil_codigo CHECK (codigo IN ('RECEPCAO','ENFERMAGEM','MEDICO','GESTOR'))
+```
+</details>
+
+<h2 id="segurancausuario"><code>seguranca.usuario</code></h2>
+<p>Usuários do sistema (senha guardada como hash bcrypt).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>usuario_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>login</code></td>
+<td>VARCHAR(80)</td>
+<td>não</td>
+<td>UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>senha_hash</code></td>
+<td>CHAR(60)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td>bcrypt sempre tem 60 caracteres</td>
+</tr>
+<tr>
+<td><code>perfil_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → seguranca.perfil (perfil_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>profissional_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td>FK → cadastro.profissional (profissional_id)</td>
+<td></td>
+<td>recepção/gestão podem não ser profissionais de saúde</td>
+</tr>
+<tr>
+<td><code>nome_exibicao</code></td>
+<td>NVARCHAR(80)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ativo</code></td>
+<td>BIT</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT 1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ultimo_acesso</code></td>
+<td>DATETIME</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>criado_em</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SYSDATETIME()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_usuario PRIMARY KEY (usuario_id)
+CONSTRAINT uq_usuario_login UNIQUE (login)
+CONSTRAINT fk_usuario_perfil FOREIGN KEY (perfil_id) REFERENCES seguranca.perfil (perfil_id)
+CONSTRAINT fk_usuario_profissional FOREIGN KEY (profissional_id) REFERENCES cadastro.profissional (profissional_id)
+CONSTRAINT ck_usuario_hash CHECK (senha_hash LIKE '$2[aby]$%')
+```
+</details>
+
+<h2 id="auditorialog_auditoria"><code>auditoria.log_auditoria</code></h2>
+<p>Histórico de alterações gravado pelos triggers (antes/depois em JSON).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>log_id</code></td>
+<td>BIGINT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tabela</code></td>
+<td>SYSNAME</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>operacao</code></td>
+<td>CHAR(1)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td>I = insert, U = update, D = delete</td>
+</tr>
+<tr>
+<td><code>chave</code></td>
+<td>NVARCHAR(50)</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td>id do registro afetado</td>
+</tr>
+<tr>
+<td><code>usuario_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td>vem do SESSION_CONTEXT setado pela API</td>
+</tr>
+<tr>
+<td><code>dados_antes</code></td>
+<td>NVARCHAR</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dados_depois</code></td>
+<td>NVARCHAR</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_hora</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SYSDATETIME()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_log_auditoria PRIMARY KEY (log_id)
+CONSTRAINT ck_log_operacao CHECK (operacao IN ('I','U','D'))
+CONSTRAINT ck_log_json_antes CHECK (dados_antes IS NULL OR ISJSON(dados_antes) = 1)
+CONSTRAINT ck_log_json_depois CHECK (dados_depois IS NULL OR ISJSON(dados_depois) = 1)
+```
+</details>
+
+<h2 id="atendimentoagendamento"><code>atendimento.agendamento</code></h2>
+<p>Agenda: o que foi marcado (exclusão lógica = CANCELADO).</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agendamento_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>crianca_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.crianca (crianca_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>profissional_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.profissional (profissional_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>especialidade_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → dominio.especialidade (especialidade_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unidade_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.unidade_saude (unidade_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_hora</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>duracao_min</code></td>
+<td>SMALLINT</td>
+<td>não</td>
+<td>CK</td>
+<td>DEFAULT 30</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tipo_atendimento</code></td>
+<td>VARCHAR(20)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>local_atendimento</code></td>
+<td>VARCHAR(10)</td>
+<td>não</td>
+<td>CK</td>
+<td>DEFAULT 'UNIDADE'</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>VARCHAR(10)</td>
+<td>não</td>
+<td>CK</td>
+<td>DEFAULT 'AGENDADO'</td>
+<td></td>
+</tr>
+<tr>
+<td><code>motivo_cancelamento</code></td>
+<td>NVARCHAR(200)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>observacao</code></td>
+<td>NVARCHAR(200)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>criado_por_usuario_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td>FK → seguranca.usuario (usuario_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>canal</code></td>
+<td>VARCHAR(10)</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SISTEMA</td>
+<td>adicionada por ALTER TABLE (11_alter_table_exemplos.sql)</td>
+</tr>
+<tr>
+<td><code>criado_em</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SYSDATETIME()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_agendamento PRIMARY KEY (agendamento_id)
+CONSTRAINT fk_agendamento_crianca FOREIGN KEY (crianca_id) REFERENCES cadastro.crianca (crianca_id)
+CONSTRAINT fk_agendamento_profissional FOREIGN KEY (profissional_id) REFERENCES cadastro.profissional (profissional_id)
+CONSTRAINT fk_agendamento_especialidade FOREIGN KEY (especialidade_id) REFERENCES dominio.especialidade (especialidade_id)
+CONSTRAINT fk_agendamento_unidade FOREIGN KEY (unidade_id) REFERENCES cadastro.unidade_saude (unidade_id)
+CONSTRAINT fk_agendamento_usuario FOREIGN KEY (criado_por_usuario_id) REFERENCES seguranca.usuario (usuario_id)
+CONSTRAINT ck_agendamento_duracao CHECK (duracao_min BETWEEN 10 AND 120)
+CONSTRAINT ck_agendamento_tipo CHECK (tipo_atendimento IN ('PRIMEIRA_SEMANA','PUERICULTURA','TRIAGEM','VACINA','VISITA_DOMICILIAR'))
+CONSTRAINT ck_agendamento_local CHECK (local_atendimento IN ('UNIDADE','DOMICILIO'))
+CONSTRAINT ck_agendamento_status CHECK (status IN ('AGENDADO','REALIZADO','CANCELADO','FALTOU'))
+CONSTRAINT ck_agendamento_cancelado CHECK (status <> 'CANCELADO' OR motivo_cancelamento IS NOT NULL)
+```
+</details>
+
+<h2 id="atendimentoconsulta"><code>atendimento.consulta</code></h2>
+<p>Consulta realizada (edital: entidade Consulta). Inclui a 1ª semana.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>consulta_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>crianca_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.crianca (crianca_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>profissional_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.profissional (profissional_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>especialidade_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → dominio.especialidade (especialidade_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unidade_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.unidade_saude (unidade_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>agendamento_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td>FK → atendimento.agendamento (agendamento_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tipo_atendimento</code></td>
+<td>VARCHAR(20)</td>
+<td>não</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>local_atendimento</code></td>
+<td>VARCHAR(10)</td>
+<td>não</td>
+<td>CK</td>
+<td>DEFAULT 'UNIDADE'</td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_consulta</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SYSDATETIME()</td>
+<td></td>
+</tr>
+<tr>
+<td><code>peso_g</code></td>
+<td>SMALLINT</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>comprimento_cm</code></td>
+<td>DECIMAL(4,1)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>perimetro_cefalico_cm</code></td>
+<td>DECIMAL(4,1)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>aleitamento</code></td>
+<td>VARCHAR(5)</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>aleitamento_observacao</code></td>
+<td>NVARCHAR(200)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dificuldade_amamentar</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td>CK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dificuldade_descricao</code></td>
+<td>NVARCHAR(200)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>parou_amamentar</code></td>
+<td>BIT</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>idade_desmame</code></td>
+<td>NVARCHAR(40)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>motivo_desmame</code></td>
+<td>NVARCHAR(200)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>outros_sinais</code></td>
+<td>NVARCHAR(300)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>desenvolvimento_afeto</code></td>
+<td>NVARCHAR(500)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>conduta</code></td>
+<td>NVARCHAR(500)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>registrado_em</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SYSDATETIME()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_consulta PRIMARY KEY (consulta_id)
+CONSTRAINT fk_consulta_crianca FOREIGN KEY (crianca_id) REFERENCES cadastro.crianca (crianca_id)
+CONSTRAINT fk_consulta_profissional FOREIGN KEY (profissional_id) REFERENCES cadastro.profissional (profissional_id)
+CONSTRAINT fk_consulta_especialidade FOREIGN KEY (especialidade_id) REFERENCES dominio.especialidade (especialidade_id)
+CONSTRAINT fk_consulta_unidade FOREIGN KEY (unidade_id) REFERENCES cadastro.unidade_saude (unidade_id)
+CONSTRAINT fk_consulta_agendamento FOREIGN KEY (agendamento_id) REFERENCES atendimento.agendamento (agendamento_id)
+CONSTRAINT ck_consulta_tipo CHECK (tipo_atendimento IN ('PRIMEIRA_SEMANA','PUERICULTURA','TRIAGEM','VACINA','VISITA_DOMICILIAR'))
+CONSTRAINT ck_consulta_local CHECK (local_atendimento IN ('UNIDADE','DOMICILIO'))
+CONSTRAINT ck_consulta_peso CHECK (peso_g IS NULL OR peso_g BETWEEN 300 AND 30000)
+CONSTRAINT ck_consulta_comprimento CHECK (comprimento_cm IS NULL OR comprimento_cm BETWEEN 25 AND 130)
+CONSTRAINT ck_consulta_pc CHECK (perimetro_cefalico_cm IS NULL OR perimetro_cefalico_cm BETWEEN 20 AND 60)
+CONSTRAINT ck_consulta_aleitamento CHECK (aleitamento IS NULL OR aleitamento IN ('LME','LM_LA','LA'))
+CONSTRAINT ck_consulta_dificuldade CHECK (ISNULL(dificuldade_amamentar,0) = 0 OR dificuldade_descricao IS NOT NULL)
+CONSTRAINT ck_consulta_medidas_1sem CHECK (tipo_atendimento <> 'PRIMEIRA_SEMANA'
+```
+</details>
+
+<h2 id="atendimentoconsulta_sinal_alerta"><code>atendimento.consulta_sinal_alerta</code></h2>
+<p>Resposta Sim/Não de cada sinal de alerta na consulta.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>consulta_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → atendimento.consulta (consulta_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sinal_alerta_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → dominio.sinal_alerta (sinal_alerta_id), PK</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>presente</code></td>
+<td>BIT</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_consulta_sinal_alerta PRIMARY KEY (consulta_id, sinal_alerta_id)
+CONSTRAINT fk_consinal_consulta FOREIGN KEY (consulta_id) REFERENCES atendimento.consulta (consulta_id) ON DELETE CASCADE
+CONSTRAINT fk_consinal_sinal FOREIGN KEY (sinal_alerta_id) REFERENCES dominio.sinal_alerta (sinal_alerta_id)
+```
+</details>
+
+<h2 id="atendimentovacina_aplicada"><code>atendimento.vacina_aplicada</code></h2>
+<p>Vacinas aplicadas na criança.</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Tipo</th>
+<th>Nulo?</th>
+<th>Chaves / regras</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vacina_aplicada_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>PK</td>
+<td>IDENTITY</td>
+<td></td>
+</tr>
+<tr>
+<td><code>crianca_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.crianca (crianca_id), UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vacina_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → dominio.vacina (vacina_id), UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dose</code></td>
+<td>VARCHAR(4)</td>
+<td>não</td>
+<td>CK, UQ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data_aplicacao</code></td>
+<td>DATE</td>
+<td>não</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lote</code></td>
+<td>VARCHAR(20)</td>
+<td>sim</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>profissional_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td>FK → cadastro.profissional (profissional_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unidade_id</code></td>
+<td>INT</td>
+<td>não</td>
+<td>FK → cadastro.unidade_saude (unidade_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>consulta_id</code></td>
+<td>INT</td>
+<td>sim</td>
+<td>FK → atendimento.consulta (consulta_id)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>registrado_em</code></td>
+<td>DATETIME</td>
+<td>não</td>
+<td></td>
+<td>DEFAULT SYSDATETIME()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Restrições (constraints)</summary>
+
+```sql
+CONSTRAINT pk_vacina_aplicada PRIMARY KEY (vacina_aplicada_id)
+CONSTRAINT uq_vacina_aplicada_dose UNIQUE (crianca_id, vacina_id, dose)
+CONSTRAINT fk_vacapl_crianca FOREIGN KEY (crianca_id) REFERENCES cadastro.crianca (crianca_id) ON DELETE CASCADE
+CONSTRAINT fk_vacapl_vacina FOREIGN KEY (vacina_id) REFERENCES dominio.vacina (vacina_id)
+CONSTRAINT fk_vacapl_profissional FOREIGN KEY (profissional_id) REFERENCES cadastro.profissional (profissional_id)
+CONSTRAINT fk_vacapl_unidade FOREIGN KEY (unidade_id) REFERENCES cadastro.unidade_saude (unidade_id)
+CONSTRAINT fk_vacapl_consulta FOREIGN KEY (consulta_id) REFERENCES atendimento.consulta (consulta_id)
+CONSTRAINT ck_vacapl_dose CHECK (dose IN ('DU','D1','D2','D3','REF'))
+```
+</details></main>
+<footer>Gerado de docs/04-dicionario-de-dados.md · protótipo acadêmico, sem dados reais</footer>
+<script>
+const main=document.getElementById('conteudo');
+const blocos=[];
+main.querySelectorAll('h2').forEach(h=>{ if(h.nextElementSibling){ const b=document.createElement('div'); b.className='tabela-bloco'; h.before(b); let n=h.nextElementSibling; b.append(h); while(n && n.tagName!=='H2'){ const x=n.nextElementSibling; b.append(n); n=x; } h.id='t-'+h.textContent.replace(/[^a-zA-Z0-9]+/g,'-'); blocos.push(b); } });
+const sel=document.getElementById('salto');
+blocos.forEach(b=>{ const n=b.querySelector('h2').textContent.trim(); const o=document.createElement('option'); o.value=b.querySelector('h2').id; o.textContent=n; sel.append(o); });
+sel.onchange=e=>{ const t=document.getElementById(e.target.value); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); };
+document.getElementById('busca').oninput=e=>{ const q=e.target.value.trim().toLowerCase();
+ blocos.forEach(b=>{ b.classList.toggle('oculto', q && !b.textContent.toLowerCase().includes(q)); }); };
+</script>
+</body></html>
